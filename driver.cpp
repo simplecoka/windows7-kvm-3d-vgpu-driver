@@ -77,7 +77,7 @@ void InitializeDebugPrints(IN PDRIVER_OBJECT DriverObject, IN PUNICODE_STRING Re
     bDebugPrint = 1;
     virtioDebugLevel = 0x5;
     bBreakAlways = 0;
-    nDebugLevel = TRACE_LEVEL_VERBOSE;
+    nDebugLevel = TRACE_LEVEL_ERROR;
 #if defined(COM_DEBUG)
     VirtioDebugPrintProc = DebugPrintFuncSerial;
 #elif defined(PRINT_DEBUG)
