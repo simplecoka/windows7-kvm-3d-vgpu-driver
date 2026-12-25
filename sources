@@ -1,0 +1,31 @@
+TARGETNAME=viogpu3d
+TARGETTYPE=DRIVER
+TARGETPATH=obj
+
+C_DEFINES=$(C_DEFINES) -DVIOGPU_3D=1 -DUNICODE -D_UNICODE
+
+INCLUDES=$(INCLUDES);.;..\common;..\shared;..\..\VirtIO;..\..\VirtIO\windows;..\..\VirtIO\linux
+
+TARGETLIBS=$(DDK_LIB_PATH)\ntoskrnl.lib $(DDK_LIB_PATH)\hal.lib $(DDK_LIB_PATH)\wmilib.lib $(DDK_LIB_PATH)\displib.lib
+
+SOURCES=\
+    driver.cpp \
+    viogpu_adapter.cpp \
+    viogpu_allocation.cpp \
+    viogpu_command.cpp \
+    viogpu_device.cpp \
+    viogpu_vidpn.cpp \
+    baseobj.cpp \
+    bitops.cpp \
+    edid.cpp \
+    viogpu_idr.cpp \
+    viogpu_pci.cpp \
+    viogpu_queue.cpp \
+    VirtIOPCICommon.c \
+    VirtIOPCILegacy.c \
+    VirtIOPCIModern.c \
+    VirtIORing.c \
+    VirtIORing-Packed.c
+
+USER_C_FLAGS = $(USER_C_FLAGS) /FI"sal_compat.h"
+MSC_WARNING_LEVEL=/W3
